@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aastha Sharma — Backend &amp; Full-Stack Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #0E1320;
+    --panel:      #161C2C;
+    --panel-2:    #1C2434;
+    --border:     #2A3348;
+    --paper:      #E9ECF3;
+    --slate:      #8892A6;
+    --slate-dim:  #5C6478;
+    --signal:     #5EEAD4;
+    --signal-dim: #2E5E58;
+    --amber:      #F5A623;
+    --get:        #5EEAD4;
+    --post:       #F5A623;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--signal-dim); color:var(--paper); }
+
+  :focus-visible{
+    outline:2px solid var(--signal);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:860px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(14,19,32,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:56px;
+  }
+  .nav-brand{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--slate);
+    letter-spacing:0.02em;
+  }
+  .nav-brand b{ color:var(--paper); }
+  .nav-links{
+    display:flex;
+    gap:22px;
+    font-family:var(--mono);
+    font-size:12.5px;
+  }
+  .nav-links a{
+    color:var(--slate);
+    transition:color .15s ease;
+    white-space:nowrap;
+  }
+  .nav-links a:hover{ color:var(--signal); }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:76px 0 56px;
+    border-bottom:1px solid var(--border);
+  }
+  .status-line{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--slate);
+    margin-bottom:28px;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--signal);
+    box-shadow:0 0 0 0 rgba(94,234,212,0.55);
+    animation:pulse 2.4s infinite;
+    flex-shrink:0;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(94,234,212,0.45); }
+    70%{ box-shadow:0 0 0 7px rgba(94,234,212,0); }
+    100%{ box-shadow:0 0 0 0 rgba(94,234,212,0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .dot{ animation:none; }
+  }
+
+  h1{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(34px, 5.4vw, 52px);
+    letter-spacing:-0.01em;
+    color:var(--paper);
+  }
+  h1 .path{ color:var(--slate-dim); font-weight:500; }
+
+  .role-line{
+    margin-top:14px;
+    font-size:18px;
+    color:var(--paper);
+    max-width:560px;
+  }
+  .role-line span{ color:var(--signal); }
+
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:28px;
+  }
+  .chip{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate);
+    border:1px solid var(--border);
+    padding:6px 11px;
+    border-radius:5px;
+    background:var(--panel);
+  }
+  .chip b{ color:var(--paper); font-weight:600; }
+
+  .hero-links{
+    margin-top:32px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:11px 18px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    transition:all .15s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn.primary{
+    background:var(--signal);
+    color:var(--ink);
+    border-color:var(--signal);
+    font-weight:600;
+  }
+  .btn.primary:hover{ background:#7ff2df; }
+  .btn.ghost{ color:var(--paper); }
+  .btn.ghost:hover{ border-color:var(--signal); color:var(--signal); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:56px 0; border-bottom:1px solid var(--border); }
+  section:last-of-type{ border-bottom:none; }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:30px;
+    font-family:var(--mono);
+  }
+  .section-head .idx{ color:var(--slate-dim); font-size:13px; }
+  .section-head h2{
+    font-family:var(--mono);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:var(--slate);
+    font-weight:600;
+  }
+  .section-head .rule{
+    flex:1;
+    height:1px;
+    background:var(--border);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-text{
+    font-size:16px;
+    color:var(--paper);
+    max-width:620px;
+  }
+  .about-text p + p{ margin-top:14px; }
+  .about-text .accent{ color:var(--signal); font-family:var(--mono); font-size:0.95em; }
+
+  /* ---------- EXPERIENCE (log style) ---------- */
+  .log-entry{
+    display:grid;
+    grid-template-columns:118px 1fr;
+    gap:20px;
+    padding:18px 0;
+  }
+  .log-entry + .log-entry{ border-top:1px solid var(--border); }
+  .log-time{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate-dim);
+    padding-top:2px;
+  }
+  .log-time .tag{
+    display:inline-block;
+    margin-top:8px;
+    font-size:10.5px;
+    letter-spacing:0.05em;
+    color:var(--signal);
+    border:1px solid var(--signal-dim);
+    padding:2px 7px;
+    border-radius:4px;
+  }
+  .log-body h3{
+    font-family:var(--sans);
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--paper);
+  }
+  .log-body .org{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--slate);
+    margin-top:2px;
+  }
+  .log-body ul{
+    margin-top:12px;
+    padding-left:18px;
+  }
+  .log-body li{
+    font-size:14.5px;
+    color:var(--slate);
+    margin-bottom:7px;
+  }
+  .log-body li b{ color:var(--paper); font-weight:600; }
+  .stack-row{
+    margin-top:12px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .stack-row span{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--slate);
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    padding:3px 8px;
+    border-radius:4px;
+  }
+
+  /* ---------- PROJECTS (endpoint cards) ---------- */
+  .endpoint{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:22px 24px;
+    margin-bottom:16px;
+  }
+  .endpoint-top{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+  }
+  .method{
+    font-size:11px;
+    font-weight:700;
+    padding:3px 8px;
+    border-radius:4px;
+    letter-spacing:0.03em;
+  }
+  .method.get{ background:rgba(94,234,212,0.12); color:var(--get); border:1px solid var(--signal-dim); }
+  .method.post{ background:rgba(245,166,35,0.12); color:var(--post); border:1px solid #5c4620; }
+  .route{ font-size:13.5px; color:var(--paper); font-weight:500; }
+  .http-status{
+    margin-left:auto;
+    font-size:11px;
+    color:var(--slate-dim);
+  }
+  .http-status b{ color:var(--signal); }
+
+  .endpoint h3{
+    margin-top:14px;
+    font-family:var(--sans);
+    font-size:17px;
+    font-weight:600;
+    color:var(--paper);
+  }
+  .endpoint .desc{
+    margin-top:8px;
+    font-size:14.5px;
+    color:var(--slate);
+    max-width:640px;
+  }
+  .endpoint .desc b{ color:var(--paper); font-weight:600; }
+
+  .endpoint .stack-row{ margin-top:16px; }
+
+  .endpoint-links{
+    margin-top:16px;
+    display:flex;
+    gap:16px;
+  }
+  .endpoint-links a{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--signal);
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    border-bottom:1px solid transparent;
+  }
+  .endpoint-links a:hover{ border-bottom-color:var(--signal); }
+  .endpoint-links .disabled{
+    color:var(--slate-dim);
+    cursor:default;
+  }
+
+  /* ---------- SKILLS (config style) ---------- */
+  .config-box{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:22px 26px;
+    font-family:var(--mono);
+    font-size:13px;
+    overflow-x:auto;
+  }
+  .config-box .line{ display:flex; gap:14px; padding:5px 0; }
+  .config-box .key{ color:var(--slate); min-width:150px; flex-shrink:0; }
+  .config-box .val{ color:var(--paper); }
+  .config-box .val .item{ color:var(--paper); }
+  .config-box .val .item:not(:last-child)::after{
+    content:', ';
+    color:var(--slate-dim);
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ padding:56px 0 70px; }
+  .contact-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .contact-card{
+    flex:1;
+    min-width:220px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:18px 20px;
+    transition:border-color .15s ease;
+  }
+  .contact-card:hover{ border-color:var(--signal-dim); }
+  .contact-card .label{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--slate-dim);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .contact-card .value{
+    margin-top:6px;
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--paper);
+  }
+  .contact-card:hover .value{ color:var(--signal); }
+
+  .footer-note{
+    margin-top:36px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--slate-dim);
+  }
+
+  @media (max-width:640px){
+    .log-entry{ grid-template-columns:1fr; gap:6px; }
+    nav .wrap{ height:auto; flex-wrap:wrap; padding-top:12px; padding-bottom:12px; gap:8px 0; }
+    .nav-links{ gap:14px; font-size:11px; width:100%; justify-content:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-brand"><b>aastha</b>@portfolio ~ %</div>
+    <div class="nav-links">
+      <a href="#about">/about</a>
+      <a href="#experience">/experience</a>
+      <a href="#projects">/projects</a>
+      <a href="#contact">/contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="status-line">
+      <span class="dot" aria-hidden="true"></span>
+      <span>status: <b style="color:var(--signal)">operational</b> — open to backend &amp; full-stack roles</span>
+    </div>
+
+    <h1><span class="path">/</span>aastha-sharma</h1>
+
+    <p class="role-line">Backend-leaning full-stack engineer who ships <span>REST APIs</span>, data pipelines, and the systems underneath them — from a national-scale railway platform to solo-built full-stack apps.</p>
+
+    <div class="hero-meta">
+      <span class="chip">B.Tech CS-AI · <b>2026</b></span>
+      <span class="chip">CGPA <b>8.25</b></span>
+      <span class="chip">Based in <b>Uttar Pradesh, India</b></span>
+      <span class="chip">Available <b>immediately</b></span>
+    </div>
+
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:aastha89231@gmail.com">Send an email</a>
+      <a class="btn ghost" href="https://github.com/aastha8923" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="https://linkedin.com/in/aastha8923" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">01</span>
+      <h2>About</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="about-text">
+      <p>I'm a final-year Computer Science (AI) graduate who spent six months inside a national-scale government system, then went and built four more of my own outside it.</p>
+      <p>At <span class="accent">CRIS</span>, the agency running backend infrastructure for the Ministry of Railways' procurement platform, I migrated legacy modules into Spring MVC and Spring Security, shipped three new modules, and touched code serving real government workloads. Outside of that, I've built and deployed full-stack systems solo — API design, auth, real-time messaging, data modeling, and the unglamorous parts recruiters rarely ask about but production systems live or die by.</p>
+      <p>I like the backend because it's where the actual decisions get made: what a record means, who's allowed to touch it, what happens when two things disagree. That's the work I want to keep doing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">02</span>
+      <h2>Experience</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-time">
+        Jan 2026 —<br>Jun 2026
+        <div class="tag">6 MOS</div>
+      </div>
+      <div class="log-body">
+        <h3>Project Intern, Software Engineering</h3>
+        <div class="org">Centre for Railway Information Systems (CRIS) · New Delhi</div>
+        <ul>
+          <li>Migrated legacy procurement modules from Apache Struts to <b>Spring MVC</b> and <b>Spring Security</b> within IREPS, a national-scale distributed platform serving the Ministry of Railways.</li>
+          <li>Designed and shipped three backend modules — Item Master, Search Purchase Order, and Department Creation — following RESTful API and MVC patterns.</li>
+          <li>Optimized <b>SQL</b> queries and added server-side validation across Live Auction, Search Tenders, and Vendor Approval modules.</li>
+          <li>Integrated a multilingual API, OTP-based login, and WCAG-aligned accessibility support into production services.</li>
+        </ul>
+        <div class="stack-row">
+          <span>Java</span><span>Spring MVC</span><span>Spring Security</span><span>Oracle DB</span><span>JSP</span><span>JBoss</span><span>Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">03</span>
+      <h2>Projects</h2>
+      <span class="rule"></span>
+    </div>
+
+    <!-- WeApprove -->
+    <div class="endpoint">
+      <div class="endpoint-top">
+        <span class="method post">POST</span>
+        <span class="route">/loans/eligibility</span>
+        <span class="http-status">2025 · <b>built</b></span>
+      </div>
+      <h3>WeApprove — Loan Eligibility Platform</h3>
+      <p class="desc">A full-stack loan eligibility system with a <b>scikit-learn</b> classification model served through a Flask microservice, wired into a MERN application with JWT auth and role-aware routing. Prediction accuracy improved 12% over baseline through feature engineering.</p>
+      <div class="stack-row">
+        <span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>React</span><span>Flask</span><span>scikit-learn</span><span>JWT</span>
+      </div>
+      <div class="endpoint-links">
+        <a href="https://github.com/aastha8923/weapprove" target="_blank" rel="noopener">↳ view source</a>
+      </div>
+    </div>
+
+    <!-- Breathe ESG -->
+    <div class="endpoint">
+      <div class="endpoint-top">
+        <span class="method get">GET</span>
+        <span class="route">/emissions/ingest</span>
+        <span class="http-status">2025 · <b>live</b></span>
+      </div>
+      <h3>Breathe ESG — Emissions Data Ingestion Platform</h3>
+      <p class="desc">A Django REST Framework + React app that ingests emissions data from three enterprise sources — SAP, utility, and corporate travel exports — normalizes it into one schema, and routes it through an analyst review workflow before release to auditors. Documented in dedicated <code>MODEL.md</code>, <code>DECISIONS.md</code>, and <code>TRADEOFFS.md</code> files.</p>
+      <div class="stack-row">
+        <span>Django</span><span>Django REST Framework</span><span>React</span><span>SQLite</span><span>Render</span>
+      </div>
+      <div class="endpoint-links">
+        <a href="https://breathe-esg-frontend-zhnt.onrender.com/" target="_blank" rel="noopener">↳ live demo</a>
+      </div>
+    </div>
+
+    <!-- Panchmukhi Shiksha -->
+    <div class="endpoint">
+      <div class="endpoint-top">
+        <span class="method get">GET</span>
+        <span class="route">/enrollment/activities</span>
+        <span class="http-status">2025 · <b>live</b></span>
+      </div>
+      <h3>Panchmukhi Shiksha — Student Activity Enrollment System</h3>
+      <p class="desc">A role-based enrollment platform built for Banasthali University, with a real-time chat system over <b>WebSockets (Socket.io)</b> and a teacher-facing attendance module for marking attendance across enrolled activities. Onboarded 100+ students in its first deployment, cutting manual admin workload by 70%.</p>
+      <div class="stack-row">
+        <span>Node.js</span><span>Express.js</span><span>Socket.io</span><span>MongoDB</span><span>JavaScript</span>
+      </div>
+      <div class="endpoint-links">
+        <a href="https://panchmukhi-shiksha.onrender.com/" target="_blank" rel="noopener">↳ live demo</a>
+      </div>
+    </div>
+
+    <!-- Deep Fake Detection -->
+    <div class="endpoint">
+      <div class="endpoint-top">
+        <span class="method post">POST</span>
+        <span class="route">/vision/classify</span>
+        <span class="http-status">2025 · <b>live</b></span>
+      </div>
+      <h3>DeepSight — Deep Fake Image Detection</h3>
+      <p class="desc">A convolutional neural network trained on 200K images to classify deep fakes, reaching 94% accuracy with an 18% reduction in false positives through architecture tuning and augmentation.</p>
+      <div class="stack-row">
+        <span>Python</span><span>TensorFlow</span><span>Keras</span><span>OpenCV</span><span>NumPy</span>
+      </div>
+      <div class="endpoint-links">
+        <a href="https://deep-sight-frontend.vercel.app/" target="_blank" rel="noopener">↳ live demo</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">04</span>
+      <h2>Stack</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="config-box">
+      <div class="line"><span class="key">languages</span><span class="val"><span class="item">Java</span><span class="item">Python</span><span class="item">JavaScript</span><span class="item">SQL</span></span></div>
+      <div class="line"><span class="key">backend</span><span class="val"><span class="item">Node.js</span><span class="item">Express.js</span><span class="item">Spring MVC</span><span class="item">Spring Security</span><span class="item">Flask</span><span class="item">Django REST Framework</span><span class="item">Socket.io</span></span></div>
+      <div class="line"><span class="key">databases</span><span class="val"><span class="item">MySQL</span><span class="item">Oracle DB</span><span class="item">MongoDB</span><span class="item">SQLite</span></span></div>
+      <div class="line"><span class="key">auth</span><span class="val"><span class="item">JWT</span><span class="item">OTP</span><span class="item">Role-Based Access Control</span></span></div>
+      <div class="line"><span class="key">ml/dl</span><span class="val"><span class="item">TensorFlow</span><span class="item">Keras</span><span class="item">scikit-learn</span><span class="item">NumPy</span><span class="item">Pandas</span></span></div>
+      <div class="line"><span class="key">tools</span><span class="val"><span class="item">Git</span><span class="item">GitHub</span><span class="item">JBoss</span><span class="item">VS Code</span><span class="item">Render</span></span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">05</span>
+      <h2>Contact</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:aastha89231@gmail.com">
+        <div class="label">Email</div>
+        <div class="value">aastha89231@gmail.com</div>
+      </a>
+      <a class="contact-card" href="tel:+918923152606">
+        <div class="label">Phone</div>
+        <div class="value">+91 89231 52606</div>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/aastha8923" target="_blank" rel="noopener">
+        <div class="label">LinkedIn</div>
+        <div class="value">/in/aastha8923</div>
+      </a>
+      <a class="contact-card" href="https://github.com/aastha8923" target="_blank" rel="noopener">
+        <div class="label">GitHub</div>
+        <div class="value">/aastha8923</div>
+      </a>
+    </div>
+    <div class="footer-note">// built by Aastha Sharma · last deployed 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
